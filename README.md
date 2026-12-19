@@ -4,7 +4,7 @@
 
 ![Giftora screenshot](screenshot.png)
 
-**Live demo:** 
+**Live demo:** https://giftora-pied.vercel.app/
 
 ---
 
@@ -19,25 +19,25 @@
 
 ## 🛠️ Built with
 
-| Part     | Tools                                     |
-| -------- | ----------------------------------------- |
-| Frontend | HTML, CSS, JavaScript, Vite               |
-| Backend  | Node.js, Express                          |
-| AI       | OpenAI API (any OpenAI-compatible API)    |
-| Safety   | express-rate-limit, DOMPurify, marked     |
+| Part     | Tools                                  |
+| -------- | -------------------------------------- |
+| Frontend | HTML, CSS, JavaScript, Vite            |
+| Backend  | Node.js, Express                       |
+| AI       | OpenAI API (any OpenAI-compatible API) |
+| Safety   | express-rate-limit, DOMPurify, marked  |
 
 ## 🔒 Security and cost protection
 
 The API key stays on the server and never reaches the browser. Because the app is public, the server limits how much each visitor and the whole site can use:
 
-| Protection          | Default                 | What it does                                          |
-| ------------------- | ----------------------- | ----------------------------------------------------- |
-| Per-visitor limit   | 5 requests per hour     | Stops one person from using up the budget             |
-| Daily site cap      | 100 requests per day    | Limits total spending, even across many IP addresses |
-| Input length        | 600 characters          | Prevents very long, expensive prompts                 |
-| Answer length       | 2000 tokens             | Keeps each response cheap                             |
-| On-topic prompt     | —                       | Refuses requests that aren't about gifts              |
-| Safe rendering      | —                       | AI output is sanitized with DOMPurify before display  |
+| Protection        | Default              | What it does                                         |
+| ----------------- | -------------------- | ---------------------------------------------------- |
+| Per-visitor limit | 5 requests per hour  | Stops one person from using up the budget            |
+| Daily site cap    | 100 requests per day | Limits total spending, even across many IP addresses |
+| Input length      | 600 characters       | Prevents very long, expensive prompts                |
+| Answer length     | 2000 tokens          | Keeps each response cheap                            |
+| On-topic prompt   | —                    | Refuses requests that aren't about gifts             |
+| Safe rendering    | —                    | AI output is sanitized with DOMPurify before display |
 
 Every request starts a fresh conversation, so no visitor's input is shared with another.
 
@@ -62,15 +62,15 @@ Open **http://localhost:5173**. `npm start` runs the Vite frontend and the Expre
 
 ### Environment variables
 
-| Variable                   | Required | Description                                         |
-| -------------------------- | -------- | --------------------------------------------------- |
-| `AI_KEY`                   | ✅       | Your API key                                        |
-| `AI_URL`                   | ✅       | API base URL, e.g. `https://api.openai.com/v1`      |
-| `AI_MODEL`                 | ✅       | Model name                                          |
-| `MAX_INPUT_CHARS`          |          | Longest prompt allowed (default `600`)              |
-| `MAX_OUTPUT_TOKENS`        |          | Longest answer allowed (default `2000`)             |
-| `REQUESTS_PER_IP_PER_HOUR` |          | Per-visitor limit (default `5`)                     |
-| `DAILY_REQUEST_CAP`        |          | Whole-site daily limit (default `100`)              |
+| Variable                   | Required | Description                                              |
+| -------------------------- | -------- | -------------------------------------------------------- |
+| `AI_KEY`                   | ✅       | Your API key                                             |
+| `AI_URL`                   | ✅       | API base URL, e.g. `https://api.openai.com/v1`           |
+| `AI_MODEL`                 | ✅       | Model name                                               |
+| `MAX_INPUT_CHARS`          |          | Longest prompt allowed (default `600`)                   |
+| `MAX_OUTPUT_TOKENS`        |          | Longest answer allowed (default `2000`)                  |
+| `REQUESTS_PER_IP_PER_HOUR` |          | Per-visitor limit (default `5`)                          |
+| `DAILY_REQUEST_CAP`        |          | Whole-site daily limit (default `100`)                   |
 | `TRUST_PROXY`              |          | Set to `1` when hosted behind a proxy (Render, Railway…) |
 
 > ⚠️ Never commit your `.env` file. It is already listed in `.gitignore`.
