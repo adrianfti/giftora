@@ -2,9 +2,10 @@
 
 **An AI gift idea generator.** Describe the person, the occasion, your budget and where you live, and Giftora suggests thoughtful, specific gifts, with tips on how to get each one in time.
 
-![Giftora screenshot](screenshot.png)
+<!-- Add a screenshot: save it as screenshot.png in the project root and uncomment the line below -->
+<!-- ![Giftora screenshot](screenshot.png) -->
 
-**Live demo:** https://giftora-pied.vercel.app/
+**Live demo:** _add your link here_
 
 ---
 
@@ -19,25 +20,26 @@
 
 ## 🛠️ Built with
 
-| Part     | Tools                                  |
-| -------- | -------------------------------------- |
-| Frontend | HTML, CSS, JavaScript, Vite            |
-| Backend  | Node.js, Express                       |
-| AI       | OpenAI API (any OpenAI-compatible API) |
-| Safety   | express-rate-limit, DOMPurify, marked  |
+| Part     | Tools                                     |
+| -------- | ----------------------------------------- |
+| Frontend | HTML, CSS, JavaScript, Vite               |
+| Backend  | Node.js, Express                          |
+| AI       | OpenAI API (any OpenAI-compatible API)    |
+| Hosting  | Vercel (serverless function)              |
+| Safety   | Upstash Ratelimit, express-rate-limit, DOMPurify |
 
 ## 🔒 Security and cost protection
 
 The API key stays on the server and never reaches the browser. Because the app is public, the server limits how much each visitor and the whole site can use:
 
-| Protection        | Default              | What it does                                         |
-| ----------------- | -------------------- | ---------------------------------------------------- |
-| Per-visitor limit | 5 requests per hour  | Stops one person from using up the budget            |
-| Daily site cap    | 100 requests per day | Limits total spending, even across many IP addresses |
-| Input length      | 600 characters       | Prevents very long, expensive prompts                |
-| Answer length     | 2000 tokens          | Keeps each response cheap                            |
-| On-topic prompt   | —                    | Refuses requests that aren't about gifts             |
-| Safe rendering    | —                    | AI output is sanitized with DOMPurify before display |
+| Protection          | Default                 | What it does                                          |
+| ------------------- | ----------------------- | ----------------------------------------------------- |
+| Per-visitor limit   | 5 requests per hour     | Stops one person from using up the budget             |
+| Daily site cap      | 100 requests per day    | Limits total spending, even across many IP addresses |
+| Input length        | 600 characters          | Prevents very long, expensive prompts                 |
+| Answer length       | 2000 tokens             | Keeps each response cheap                             |
+| On-topic prompt     | —                       | Refuses requests that aren't about gifts              |
+| Safe rendering      | —                       | AI output is sanitized with DOMPurify before display  |
 
 Every request starts a fresh conversation, so no visitor's input is shared with another.
 
@@ -62,25 +64,30 @@ Open **http://localhost:5173**. `npm start` runs the Vite frontend and the Expre
 
 ### Environment variables
 
-| Variable                   | Required | Description                                              |
-| -------------------------- | -------- | -------------------------------------------------------- |
-| `AI_KEY`                   | ✅       | Your API key                                             |
-| `AI_URL`                   | ✅       | API base URL, e.g. `https://api.openai.com/v1`           |
-| `AI_MODEL`                 | ✅       | Model name                                               |
-| `MAX_INPUT_CHARS`          |          | Longest prompt allowed (default `600`)                   |
-| `MAX_OUTPUT_TOKENS`        |          | Longest answer allowed (default `2000`)                  |
-| `REQUESTS_PER_IP_PER_HOUR` |          | Per-visitor limit (default `5`)                          |
-| `DAILY_REQUEST_CAP`        |          | Whole-site daily limit (default `100`)                   |
-| `TRUST_PROXY`              |          | Set to `1` when hosted behind a proxy (Render, Railway…) |
+| Variable                   | Required | Description                                         |
+| -------------------------- | -------- | --------------------------------------------------- |
+| `AI_KEY`                   | ✅       | Your API key                                        |
+| `AI_URL`                   | ✅       | API base URL, e.g. `https://api.openai.com/v1`      |
+| `AI_MODEL`                 | ✅       | Model name                                          |
+| `MAX_INPUT_CHARS`          |          | Longest prompt allowed (default `600`)              |
+| `MAX_OUTPUT_TOKENS`        |          | Longest answer allowed (default `2000`)             |
+| `REQUESTS_PER_IP_PER_HOUR` |          | Per-visitor limit (default `5`)                     |
+| `DAILY_REQUEST_CAP`        |          | Whole-site daily limit (default `100`)              |
+| `UPSTASH_REDIS_REST_URL`   | Vercel   | Upstash database URL (added when you connect Upstash) |
+| `UPSTASH_REDIS_REST_TOKEN` | Vercel   | Upstash database token                              |
+| `TRUST_PROXY`              |          | Only for the Node server behind a proxy (not Vercel) |
 
 > ⚠️ Never commit your `.env` file. It is already listed in `.gitignore`.
 
-## 🌍 Deploying
+## 🌍 Deploying to Vercel
 
-1. Build the frontend: `npm run build`
-2. Start the server with `NODE_ENV=production node server.js`. It serves the API and the built site from `dist/`.
-3. Add your environment variables in your host's settings (and `TRUST_PROXY=1` on most hosts).
-4. Set a monthly spending limit in your AI provider's dashboard as a final safety net.
+1. Import the GitHub repository in Vercel (preset: **Vite**).
+2. In **Settings → Environment Variables**, add `AI_KEY`, `AI_URL` and `AI_MODEL`.
+3. In the **Storage** tab, connect an **Upstash Redis** database. This stores the rate limits so they hold across all requests. Without it, the API refuses requests instead of running without limits.
+4. Redeploy.
+5. Set a monthly spending limit in your AI provider's dashboard as a final safety net.
+
+On Vercel, `api/gift.js` handles requests. Locally, `npm start` uses `server.js` with in-memory limits.
 
 ## 📁 Project structure
 
@@ -90,7 +97,9 @@ giftora/
 ├── style.css         # Styling and animations
 ├── index.js          # Frontend: sends the request and shows the results
 ├── utils.js          # Helpers (environment check, loading state)
-├── server.js         # Express API, AI call and rate limits
+├── api/gift.js       # Vercel function: API with Upstash rate limits
+├── lib/gift.js       # Shared prompt, input checks and AI call
+├── server.js         # Local Express server with in-memory limits
 ├── vite.config.js    # Dev server and /api proxy
 └── .env.example      # Template for your environment variables
 ```
